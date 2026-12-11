@@ -11,13 +11,14 @@ on:
         required: true
         type: string
       catalog:
-        description: Model catalog source. Use generate when the build is ahead of the latest upstream release.
+        description: Model catalog source. Use generate when the build is ahead of the latest upstream release, or committed to ship packages/ai/src/providers/data as committed on this branch.
         required: false
         default: upstream-release
         type: choice
         options:
           - upstream-release
           - generate
+          - committed
 
 permissions:
   contents: read
@@ -79,6 +80,12 @@ jobs:
       - name: Generate model data
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.catalog == 'generate' }}
         run: npm run generate-models --workspace packages/ai
+
+      # A build that adds models to an earlier Mupt catalog ships the reviewed
+      # data committed on its branch, with no drift from live provider lists.
+      - name: Check committed model data
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.catalog == 'committed' }}
+        run: test -f packages/ai/src/providers/data/.manifest.json
 
       - name: Build
         run: npm run build:offline

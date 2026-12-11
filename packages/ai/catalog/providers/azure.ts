@@ -16,6 +16,7 @@ const CONTEXT_WINDOW_OVERRIDES: Record<string, number> = {
 	"gpt-6.1-sol": 1050000,
 	"gpt-6.1-terra": 1050000,
 	"gpt-6.2-astra": 1050000,
+	"gpt-6.3-astra": 1050000,
 	"gpt-6.2-sol": 1050000,
 };
 
